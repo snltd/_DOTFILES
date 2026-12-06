@@ -1,7 +1,7 @@
 {
   "markdown": {
     "lineWidth": 80,
-    "textWrap": "always",
+    "textWrap": "always"
   },
   "typescript": {},
   "json": {},
@@ -10,19 +10,23 @@
   "malva": {},
   "markup": {},
   "yaml": {},
+  "sql": {
+    "dialect": "postgresql"
+  },
   "excludes": [
     "**/node_modules",
     "**/*-lock.json"
   ],
   "plugins": [
     "npm:@dprint/typescript@0.96.1",
+    "npm:@dprint/sql@0.6.0",
     "https://plugins.dprint.dev/json-0.21.3.wasm",
     "https://plugins.dprint.dev/markdown-0.21.1.wasm",
     "https://plugins.dprint.dev/toml-0.7.0.wasm",
     "https://plugins.dprint.dev/dockerfile-0.3.3.wasm",
     "https://plugins.dprint.dev/g-plane/malva-v0.15.3.wasm",
     "npm:dprint-plugin-markup@0.27.5",
-    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm",
-    "npm:@dprint/sql@0.5.0"
+    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm"
+>>>>>>> e50b63e (update sql)
   ]
 }
