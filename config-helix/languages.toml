@@ -36,17 +36,25 @@ auto-format = false
 formatter = { command = "janet-format", args = ["-"] }
 
 [[language]]
-name = "typescript"
-language-servers = ["typescript-language-server"]
+name = "svelte"
+roots = ["biome.json", "svelte.config.js", "package.json"]
 auto-format = true
-formatter = { command = "dprint", args = ["fmt", "--stdin", "typescript"] }
+language-servers = [
+  { name = "svelteserver", except-features = ["format"] },
+  "biome",
+]
 
 [[language]]
-name = "svelte"
-file-types = ["svelte"]
-language-servers = ["typescript-language-server"]
+name = "javascript"
+roots = ["biome.json", "biome.jsonc", "package.json"]
+language-servers = [{ name = "typescript-language-server", except-features = ["format"] }, "biome"]
 auto-format = true
-formatter = { command = "dprint", args = ["fmt", "--stdin", "svelte"] }
+
+[[language]]
+name = "typescript"
+roots = ["biome.json", "biome.jsonc", "package.json"]
+language-servers = [{ name = "typescript-language-server", except-features = ["format"] }, "biome"]
+auto-format = true
 
 [[language]]
 name = "json"
@@ -94,18 +102,12 @@ rulers = [100]
 [[language]]
 name = "sql"
 formatter = { command = "dprint", args = ["fmt", "--stdin", "sql"] }
-auto-format = true
+# auto-format = true
 
 [[language]]
 name = "toml"
 language-servers = ["tombi"]
-# formatter = { command = "tombi", args = ["format", "-"] }
-
-[[language]]
-name = "typescript"
-language-servers = ["typescript-language-server"]
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "typescript"] }
+formatter = { command = "tombi", args = ["format", "-"] }
 
 [[language]]
 name = "xml"
@@ -116,6 +118,10 @@ auto-format = true
 name = "yaml"
 formatter = { command = "dprint", args = ["fmt", "--stdin", "yaml"] }
 auto-format = true
+
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
 
 [language-server.gopls]
 command = "gopls"
@@ -148,10 +154,4 @@ config.formatting = false
 command = "typos-lsp"
 environment = { "RUST_LOG" = "error" }
 config.config = "~/.config/typos.toml"
-# How typos are rendered in the editor, can be one of an Error, Warning, Info or Hint.
 config.diagnosticSeverity = "Warning"
-
-[language-server.typescript-language-server.config]
-preferences.importModuleSpecifier = "relative"
-preferences.quotePreference = "single"
-suggest.completeFunctionCalls = true
