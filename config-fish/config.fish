@@ -52,7 +52,7 @@ if status is-interactive
     set fish_cursor_visual block blink
     command -q rbenv; and rbenv init - --no-rehash fish | source
     command -q zoxide; and zoxide init fish | source
-    # command -q starship; and starship init fish | source
+    command -q tfenv; and tfenv init fish | source
     test -f ~/.local/share/fnm/fnm; and ~/.local/share/fnm/fnm env | source
     bind -M insert \cf accept-autosuggestion
 end
