@@ -1,13 +1,4 @@
-# theme = "tomorrow"
-# theme = "catppuccin_latte"
-# theme = "tokyonight_day"
-# theme = "darcula-solid"
-# theme = "solarized_dark"
-# theme = "rob"
 theme = "whitby-light"
-# theme = "solarized_dark"
-# theme = "tokyonight_day"
-# theme = "zed_onelight"
 
 [editor]
 line-number = "absolute"
@@ -21,6 +12,13 @@ true-color = true
 undercurl = true
 idle-timeout = 0
 end-of-line-diagnostics = "disable"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-absolute-path", "file-modification-indicator"]
+right = ["diagnostics", "workspace-diagnostics", "position"]
+mode.normal = "N"
+mode.insert = "I"
+mode.select = "S"
 
 [editor.inline-diagnostics]
 cursor-line = "disable"
@@ -73,8 +71,6 @@ L = "goto_next_buffer"
 ]
 "A-J" = ["extend_to_line_bounds", "yank", "paste_after"]
 "A-K" = ["extend_to_line_bounds", "yank", "paste_before"]
-"C-q" = [":write", ":theme rob"]
-[keys.insert]
 "C-q" = [":write", ":theme rob"]
 
 [keys.normal.space]
